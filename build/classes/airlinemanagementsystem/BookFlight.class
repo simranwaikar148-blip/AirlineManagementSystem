@@ -1,0 +1,227 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package airlinemanagementsystem;
+
+import com.toedter.calendar.JDateChooser;
+import java.awt.Choice;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.LayoutManager;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.ResultSet;
+import java.util.Random;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
+public class BookFlight extends JFrame implements ActionListener {
+   JTextField tfaadhar;
+   JLabel tfname;
+   JLabel tfnationality;
+   JLabel tfaddress;
+   JLabel labelgender;
+   JLabel labelfname;
+   JLabel labelfcode;
+   JButton bookflight;
+   JButton fetchButton;
+   JButton flight;
+   Choice source;
+   Choice destination;
+   JDateChooser dcdate;
+
+   public BookFlight() {
+      this.getContentPane().setBackground(Color.WHITE);
+      this.setLayout((LayoutManager)null);
+      JLabel heading = new JLabel("Book Flight");
+      heading.setBounds(420, 20, 500, 35);
+      heading.setFont(new Font("Tahoma", 0, 32));
+      heading.setForeground(Color.BLUE);
+      this.add(heading);
+      JLabel lblaadhar = new JLabel("Aadhar");
+      lblaadhar.setBounds(60, 80, 150, 25);
+      lblaadhar.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblaadhar);
+      this.tfaadhar = new JTextField();
+      this.tfaadhar.setBounds(220, 80, 150, 25);
+      this.add(this.tfaadhar);
+      this.fetchButton = new JButton("Fetch User");
+      this.fetchButton.setBackground(Color.BLACK);
+      this.fetchButton.setForeground(Color.WHITE);
+      this.fetchButton.setBounds(380, 80, 120, 25);
+      this.fetchButton.addActionListener(this);
+      this.add(this.fetchButton);
+      JLabel lblname = new JLabel("Name");
+      lblname.setBounds(60, 130, 150, 25);
+      lblname.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblname);
+      this.tfname = new JLabel();
+      this.tfname.setBounds(220, 130, 150, 25);
+      this.add(this.tfname);
+      JLabel lblnationality = new JLabel("Nationality");
+      lblnationality.setBounds(60, 180, 150, 25);
+      lblnationality.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblnationality);
+      this.tfnationality = new JLabel();
+      this.tfnationality.setBounds(220, 180, 150, 25);
+      this.add(this.tfnationality);
+      JLabel lbladdress = new JLabel("Address");
+      lbladdress.setBounds(60, 230, 150, 25);
+      lbladdress.setFont(new Font("Tahoma", 0, 16));
+      this.add(lbladdress);
+      this.tfaddress = new JLabel();
+      this.tfaddress.setBounds(220, 230, 150, 25);
+      this.add(this.tfaddress);
+      JLabel lblgender = new JLabel("Gender");
+      lblgender.setBounds(60, 280, 150, 25);
+      lblgender.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblgender);
+      this.labelgender = new JLabel("Gender");
+      this.labelgender.setBounds(220, 280, 150, 25);
+      this.add(this.labelgender);
+      JLabel lblsource = new JLabel("Source");
+      lblsource.setBounds(60, 330, 150, 25);
+      lblsource.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblsource);
+      this.source = new Choice();
+      this.source.setBounds(220, 330, 150, 25);
+      this.add(this.source);
+      JLabel lbldest = new JLabel("Destination");
+      lbldest.setBounds(60, 380, 150, 25);
+      lbldest.setFont(new Font("Tahoma", 0, 16));
+      this.add(lbldest);
+      this.destination = new Choice();
+      this.destination.setBounds(220, 380, 150, 25);
+      this.add(this.destination);
+
+      try {
+         Conn c = new Conn();
+         String query = "select * from flight";
+         ResultSet rs = c.s.executeQuery(query);
+
+         while(rs.next()) {
+            this.source.add(rs.getString("source"));
+            this.destination.add(rs.getString("destination"));
+         }
+      } catch (Exception var16) {
+         var16.printStackTrace();
+      }
+
+      this.flight = new JButton("Fetch Flights");
+      this.flight.setBackground(Color.BLACK);
+      this.flight.setForeground(Color.WHITE);
+      this.flight.setBounds(380, 380, 120, 25);
+      this.flight.addActionListener(this);
+      this.add(this.flight);
+      JLabel lblfname = new JLabel("Flight Name");
+      lblfname.setBounds(60, 430, 150, 25);
+      lblfname.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblfname);
+      this.labelfname = new JLabel();
+      this.labelfname.setBounds(220, 430, 150, 25);
+      this.add(this.labelfname);
+      JLabel lblfcode = new JLabel("Flight Code");
+      lblfcode.setBounds(60, 480, 150, 25);
+      lblfcode.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblfcode);
+      this.labelfcode = new JLabel();
+      this.labelfcode.setBounds(220, 480, 150, 25);
+      this.add(this.labelfcode);
+      JLabel lbldate = new JLabel("Date of Travel");
+      lbldate.setBounds(60, 530, 150, 25);
+      lbldate.setFont(new Font("Tahoma", 0, 16));
+      this.add(lbldate);
+      this.dcdate = new JDateChooser();
+      this.dcdate.setBounds(220, 530, 150, 25);
+      this.add(this.dcdate);
+      ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("airlinemanagementsystem/icons/details.jpg"));
+      Image i2 = i1.getImage().getScaledInstance(450, 320, 1);
+      ImageIcon image = new ImageIcon(i2);
+      JLabel lblimage = new JLabel(image);
+      lblimage.setBounds(550, 80, 500, 410);
+      this.add(lblimage);
+      this.bookflight = new JButton("Book Flight");
+      this.bookflight.setBackground(Color.BLACK);
+      this.bookflight.setForeground(Color.WHITE);
+      this.bookflight.setBounds(220, 580, 150, 25);
+      this.bookflight.addActionListener(this);
+      this.add(this.bookflight);
+      this.setSize(1100, 700);
+      this.setLocation(200, 50);
+      this.setVisible(true);
+   }
+
+   public void actionPerformed(ActionEvent ae) {
+      String src;
+      String name;
+      if (ae.getSource() == this.fetchButton) {
+         src = this.tfaadhar.getText();
+
+         try {
+            Conn conn = new Conn();
+            name = "select * from passenger where aadhar = '" + src + "'";
+            ResultSet rs = conn.s.executeQuery(name);
+            if (rs.next()) {
+               this.tfname.setText(rs.getString("name"));
+               this.tfnationality.setText(rs.getString("nationality"));
+               this.tfaddress.setText(rs.getString("address"));
+               this.labelgender.setText(rs.getString("gender"));
+            } else {
+               JOptionPane.showMessageDialog((Component)null, "Please enter correct aadhar");
+            }
+         } catch (Exception var15) {
+            var15.printStackTrace();
+         }
+      } else {
+         String dest;
+         String query;
+         if (ae.getSource() == this.flight) {
+            src = this.source.getSelectedItem();
+            dest = this.destination.getSelectedItem();
+
+            try {
+               Conn conn = new Conn();
+               query = "select * from flight where source = '" + src + "' and destination = '" + dest + "'";
+               ResultSet rs = conn.s.executeQuery(query);
+               if (rs.next()) {
+                  this.labelfname.setText(rs.getString("f_name"));
+                  this.labelfcode.setText(rs.getString("f_code"));
+               } else {
+                  JOptionPane.showMessageDialog((Component)null, "No Flights Found");
+               }
+            } catch (Exception var14) {
+               var14.printStackTrace();
+            }
+         } else {
+            Random random = new Random();
+            dest = this.tfaadhar.getText();
+            name = this.tfname.getText();
+            query = this.tfnationality.getText();
+            String flightname = this.labelfname.getText();
+            String flightcode = this.labelfcode.getText();
+            String src = this.source.getSelectedItem();
+            String des = this.destination.getSelectedItem();
+            String ddate = ((JTextField)this.dcdate.getDateEditor().getUiComponent()).getText();
+
+            try {
+               Conn conn = new Conn();
+               String query = "insert into reservation values('PNR-" + random.nextInt(1000000) + "', 'TIC-" + random.nextInt(10000) + "', '" + dest + "', '" + name + "', '" + query + "', '" + flightname + "', '" + flightcode + "', '" + src + "', '" + des + "', '" + ddate + "')";
+               conn.s.executeUpdate(query);
+               JOptionPane.showMessageDialog((Component)null, "Ticket Booked Successfully");
+               this.setVisible(false);
+            } catch (Exception var13) {
+               var13.printStackTrace();
+            }
+         }
+      }
+
+   }
+
+   public static void main(String[] args) {
+      new BookFlight();
+   }
+}

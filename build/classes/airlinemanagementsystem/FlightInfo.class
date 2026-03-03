@@ -1,0 +1,37 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package airlinemanagementsystem;
+
+import java.awt.Color;
+import java.awt.LayoutManager;
+import java.sql.ResultSet;
+import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import net.proteanit.sql.DbUtils;
+
+public class FlightInfo extends JFrame {
+   public FlightInfo() {
+      this.getContentPane().setBackground(Color.WHITE);
+      this.setLayout((LayoutManager)null);
+      JTable table = new JTable();
+
+      try {
+         Conn conn = new Conn();
+         ResultSet rs = conn.s.executeQuery("select * from flight");
+         table.setModel(DbUtils.resultSetToTableModel(rs));
+      } catch (Exception var4) {
+         var4.printStackTrace();
+      }
+
+      JScrollPane jsp = new JScrollPane(table);
+      jsp.setBounds(0, 0, 800, 500);
+      this.add(jsp);
+      this.setSize(800, 500);
+      this.setLocation(400, 200);
+      this.setVisible(true);
+   }
+
+   public static void main(String[] args) {
+      new FlightInfo();
+   }
+}

@@ -1,0 +1,129 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package airlinemanagementsystem;
+
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.awt.LayoutManager;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+
+public class AddCustomer extends JFrame implements ActionListener {
+   JTextField tfname;
+   JTextField tfphone;
+   JTextField tfaadhar;
+   JTextField tfnationality;
+   JTextField tfaddress;
+   JRadioButton rbmale;
+   JRadioButton rbfemale;
+
+   public AddCustomer() {
+      this.getContentPane().setBackground(Color.WHITE);
+      this.setLayout((LayoutManager)null);
+      JLabel heading = new JLabel("ADD CUSTOMER DETAILS");
+      heading.setBounds(220, 20, 500, 35);
+      heading.setFont(new Font("Tahoma", 0, 32));
+      heading.setForeground(Color.BLUE);
+      this.add(heading);
+      JLabel lblname = new JLabel("Name");
+      lblname.setBounds(60, 80, 150, 25);
+      lblname.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblname);
+      this.tfname = new JTextField();
+      this.tfname.setBounds(220, 80, 150, 25);
+      this.add(this.tfname);
+      JLabel lblnationality = new JLabel("Nationality");
+      lblnationality.setBounds(60, 130, 150, 25);
+      lblnationality.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblnationality);
+      this.tfnationality = new JTextField();
+      this.tfnationality.setBounds(220, 130, 150, 25);
+      this.add(this.tfnationality);
+      JLabel lblaadhar = new JLabel("Aadhar Number");
+      lblaadhar.setBounds(60, 180, 150, 25);
+      lblaadhar.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblaadhar);
+      this.tfaadhar = new JTextField();
+      this.tfaadhar.setBounds(220, 180, 150, 25);
+      this.add(this.tfaadhar);
+      JLabel lbladdress = new JLabel("Address");
+      lbladdress.setBounds(60, 230, 150, 25);
+      lbladdress.setFont(new Font("Tahoma", 0, 16));
+      this.add(lbladdress);
+      this.tfaddress = new JTextField();
+      this.tfaddress.setBounds(220, 230, 150, 25);
+      this.add(this.tfaddress);
+      JLabel lblgender = new JLabel("Gender");
+      lblgender.setBounds(60, 280, 150, 25);
+      lblgender.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblgender);
+      ButtonGroup gendergroup = new ButtonGroup();
+      this.rbmale = new JRadioButton("Male");
+      this.rbmale.setBounds(220, 280, 70, 25);
+      this.rbmale.setBackground(Color.WHITE);
+      this.add(this.rbmale);
+      this.rbfemale = new JRadioButton("Female");
+      this.rbfemale.setBounds(300, 280, 70, 25);
+      this.rbfemale.setBackground(Color.WHITE);
+      this.add(this.rbfemale);
+      gendergroup.add(this.rbmale);
+      gendergroup.add(this.rbfemale);
+      JLabel lblphone = new JLabel("Phone");
+      lblphone.setBounds(60, 330, 150, 25);
+      lblphone.setFont(new Font("Tahoma", 0, 16));
+      this.add(lblphone);
+      this.tfphone = new JTextField();
+      this.tfphone.setBounds(220, 330, 150, 25);
+      this.add(this.tfphone);
+      JButton save = new JButton("SAVE");
+      save.setBackground(Color.BLACK);
+      save.setForeground(Color.WHITE);
+      save.setBounds(220, 380, 150, 30);
+      save.addActionListener(this);
+      this.add(save);
+      ImageIcon image = new ImageIcon(ClassLoader.getSystemResource("airlinemanagementsystem/icons/emp.png"));
+      JLabel lblimage = new JLabel(image);
+      lblimage.setBounds(450, 80, 280, 400);
+      this.add(lblimage);
+      this.setSize(900, 600);
+      this.setLocation(300, 150);
+      this.setVisible(true);
+   }
+
+   public void actionPerformed(ActionEvent ae) {
+      String name = this.tfname.getText();
+      String nationality = this.tfnationality.getText();
+      String phone = this.tfphone.getText();
+      String address = this.tfaddress.getText();
+      String aadhar = this.tfaadhar.getText();
+      String gender = null;
+      if (this.rbmale.isSelected()) {
+         gender = "Male";
+      } else {
+         gender = "Female";
+      }
+
+      try {
+         Conn conn = new Conn();
+         String query = "insert into passenger values('" + name + "', '" + nationality + "', '" + phone + "', '" + address + "', '" + aadhar + "', '" + gender + "')";
+         conn.s.executeUpdate(query);
+         JOptionPane.showMessageDialog((Component)null, "Customer Details Added Successfully");
+         this.setVisible(false);
+      } catch (Exception var10) {
+         var10.printStackTrace();
+      }
+
+   }
+
+   public static void main(String[] args) {
+      new AddCustomer();
+   }
+}

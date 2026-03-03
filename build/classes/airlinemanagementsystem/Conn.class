@@ -1,0 +1,22 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package airlinemanagementsystem;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class Conn {
+   Connection c;
+   Statement s;
+
+   public Conn() {
+      try {
+         Class.forName("com.mysql.cj.jdbc.Driver");
+         this.c = DriverManager.getConnection("jdbc:mysql:///airlinemanagementsystem", "root", "codeforinterview");
+         this.s = this.c.createStatement();
+      } catch (Exception var2) {
+         var2.printStackTrace();
+      }
+
+   }
+}
